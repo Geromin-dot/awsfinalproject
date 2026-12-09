@@ -29,13 +29,15 @@ function sessionRole(req) {
 function setSession(res, role) {
   const payload = new Date(Date.now() + SESSION * 1000).getTime() + ":" + randomUUID() + ":" + role;
   const value = role ? payload + "." + signature(payload) : "";
-  const secure = (mode() === "aws" || process.env.VERCEL) ? "; Secure" : "";
+  const secure = (mode() === "aws" || mode() === "gcp" || process.env.VERCEL
+    || process.env.NODE_ENV === "production") ? "; Secure" : "";
   res.setHeader("Set-Cookie", cookieName + "=" + value + "; Path=/; HttpOnly; SameSite=Strict; Max-Age="
     + (role ? SESSION : 0) + secure);
 }
 
 function sameOrigin(req) {
-  const origin = process.env.BOARD_ORIGIN;
+  const origin = process.env.BOARD_ORIGIN
+    || (mode() === "gcp" && req.headers.host ? "https://" + req.headers.host : "");
   if (origin) return req.headers.origin === origin;
   return mode() === "local" && req.headers.origin === "http://" + req.headers.host;
 }

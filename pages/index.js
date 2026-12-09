@@ -220,7 +220,7 @@ export default function ClassAnnouncementBoard() {
               : teacherView ? "Publish class updates and keep important announcements at the top."
               : "Class updates, deadlines, and files in one place."}</p>
           </div>
-          {staffView && board.mode === "aws" && staffSignedIn && <button className={styles.signout} disabled={busy} onClick={() =>
+          {staffView && !["preview", "local"].includes(board.mode) && staffSignedIn && <button className={styles.signout} disabled={busy} onClick={() =>
             change(() => ({ action: "logout" }), "Signed out.", () => edit())}>Sign out</button>}
         </section>
 
@@ -269,7 +269,7 @@ export default function ClassAnnouncementBoard() {
           <p className={styles.notice}>Demo changes stay in this browser.</p>
         )}
 
-        {staffView && board.mode === "aws" && !staffSignedIn && (
+        {staffView && !["preview", "local"].includes(board.mode) && !staffSignedIn && (
           <form className={styles.panel + " " + styles.login} onSubmit={signIn}>
             <h2>{adminView ? "Admin sign-in" : "Teacher sign-in"}</h2>
             <label htmlFor="password">{adminView ? "Admin password" : "Teacher password"}</label>
