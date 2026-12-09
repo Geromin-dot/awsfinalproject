@@ -196,13 +196,16 @@ export default function ClassAnnouncementBoard() {
   return (
     <div className={styles.shell}>
       <Head>
-        <title>Class Board</title>
-        <meta name="description" content="Class announcements, deadlines, and files." />
+        <title>UA Class Board | University of the Assumption</title>
+        <meta name="description" content="University of the Assumption Class Board: class announcements, deadlines, and files." />
+        <link rel="icon" href="/ua-seal.png" />
       </Head>
       <header className={styles.header}>
+        <div className={styles.institutionBar}><div className={styles.wrap}>University of the Assumption <span>San Fernando, Pampanga</span></div></div>
         <div className={styles.wrap + " " + styles.headerRow}>
           <button className={styles.brand} onClick={() => openView("students")}>
-            <span aria-hidden="true" className={styles.mark}>CB</span> <span>Class Board</span>
+            <img aria-hidden="true" alt="" className={styles.mark} src="/ua-seal.png" width="58" height="58" />
+            <span className={styles.brandText}><span>UA Class Board</span><small>University of the Assumption</small></span>
           </button>
           <nav aria-label="Board views" className={styles.nav}>
             <button aria-current={!staffView ? "page" : undefined} onClick={() => openView("students")}>Student board</button>
@@ -215,6 +218,7 @@ export default function ClassAnnouncementBoard() {
       <main className={styles.wrap}>
         <section className={styles.hero} data-view={view}>
           <div>
+            <span className={styles.eyebrow}>University of the Assumption</span>
             <h1>{adminView ? "Admin console" : teacherView ? "Teacher dashboard" : "Class announcements"}</h1>
             <p>{adminView ? "Review board activity, moderate announcements, and export a report."
               : teacherView ? "Publish class updates and keep important announcements at the top."
@@ -326,6 +330,7 @@ export default function ClassAnnouncementBoard() {
           </div>
         )}
       </main>
+      <footer className={styles.footer}><div className={styles.wrap}><span>UA Class Board</span><span>University of the Assumption <span aria-hidden="true"> / </span> Student project</span></div></footer>
     </div>
   );
 }
